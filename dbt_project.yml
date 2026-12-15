@@ -1,0 +1,16 @@
+name: 'dw_cooperativa'
+version: '1.0.0'
+profile: 'dw_cooperativa'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  dw_cooperativa:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
