@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: dim_associado
+    columns:
+      - name: associado_id
+        tests: [unique, not_null]
+
+  - name: dim_canal
+    columns:
+      - name: canal_id
+        tests: [unique, not_null]
+
+  - name: fct_transacoes
+    description: "Uma linha por transação válida (sem duplicadas e sem valor negativo)."
+    columns:
+      - name: transacao_id
+        tests: [unique, not_null]
+      - name: associado_id
+        tests:
+          - relationships:
+              to: ref('dim_associado')
+              field: associado_id
+      - name: data_transacao
+        tests:
+          - relationships:
+              to: ref('dim_data')
+              field: data
+
+  - name: fct_chamados
+    columns:
+      - name: chamado_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Resolvido', 'Em andamento', 'Aberto']
