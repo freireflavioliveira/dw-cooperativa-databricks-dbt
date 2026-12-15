@@ -2,7 +2,7 @@
 
 Mini data warehouse de uma cooperativa de crédito fictícia, construído no **Databricks Free Edition** com **dbt** e arquitetura medalhão (bronze, prata e ouro).
 
-![Dashboard](C:\Users\Flávio Freire\Downloads\dashboard.png)
+![Dashboard](docs/img/dashboard.png)
 
 ## Arquitetura
 
